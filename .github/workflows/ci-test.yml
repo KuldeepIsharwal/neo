@@ -16,5 +16,7 @@ jobs:
       - run: npm run bundle-browser-deps
       - run: npm run build-themes -- -n -e dev -t all
       - run: npm run test-unit -- test/playwright/unit/examples/WorkbenchBlueprints.spec.mjs
-      - run: npm run test-unit -- test/playwright/unit/component/Timer.spec.mjs
-      - run: npm run check-coding-guidelines
+      - if: ${{ !cancelled() }}
+        run: npm run test-unit -- test/playwright/unit/component/Timer.spec.mjs
+      - if: ${{ !cancelled() }}
+        run: npm run check-coding-guidelines
